@@ -3,32 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The people behind one order | MoedimAI</title>
+<title>Sourcing walkthrough | MoedimAI</title>
+<link rel="stylesheet" href="/site/site-shell.css">
 <link rel="stylesheet" href="/site/walkthrough.css">
 <meta name="description" content="Follow Claire’s sourcing decision and trace the evidence to its source.">
 <link rel="icon" href="/favicon.ico">
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
+<header class="site-header">
+ <div class="site-bar">
+  <a class="site-logo" href="/" aria-label="MoedimAI home"><img src="/site/sourcing/68fb594de0d6424f.png" alt="MoedimAI" width="132"></a>
+  <nav class="site-nav" aria-label="Main navigation">
+   <a href="/">Home</a>
+   <a href="/#what-is-moedimai">What is MoedimAI?</a>
+   <a href="/#founder">Founder</a>
+   <a href="/#contact">Contact</a>
+   <a id="return-to-examples" class="site-nav-cta" href="/#see-an-example">Back to examples</a>
+  </nav>
+ </div>
+</header>
 <div class="page">
- <main class="stage" id="stage" data-panel="closed">
-  <header class="top">
-   <a class="wordmark" href="/#see-an-example" aria-label="MoedimAI homepage">Moedim<span>AI</span></a>
-   <a id="return-to-examples" class="home-link" href="/#see-an-example">← Back to examples</a>
-   <span class="chip">Illustrative example</span>
-   <button type="button" class="link" id="restart" hidden>Start again</button>
-  </header>
-  <div class="intro">
-   <p class="eyebrow">Sourcing a shipment</p>
-   <h1 id="title"></h1>
-   <p class="blurb" id="opening-question">Follow Claire’s question from the offers on her desk to the people and records behind them.</p>
-   <p class="need"><strong id="day"></strong><span id="need"></span></p>
-  </div>
-  <div class="line" id="line"></div>
-  <div class="who" id="who" aria-live="polite"></div>
-  <div class="sectors" role="group" aria-label="What Claire is sourcing">
+ <div class="scenario-bar">
+  <div class="sectors" role="group" aria-label="Choose a sourcing example">
    <button type="button" data-sector="ag">Agriculture</button>
    <button type="button" data-sector="pharma">Pharmaceuticals</button>
   </div>
+  <button type="button" class="link" id="restart" hidden>Start again</button>
+ </div>
+ <main class="stage" id="stage" data-panel="closed">
+  <div class="intro">
+   <span class="chip">Illustrative example</span>
+   <h1 id="title"></h1>
+   <p class="blurb" id="opening-question"></p>
+   <p class="need"><strong id="day"></strong><span id="need"></span></p>
+   <div class="who" id="who" aria-live="polite"></div>
+  </div>
+  <div class="line" id="line"></div>
   <aside class="panel" id="panel" aria-label="What the person in front holds"></aside>
   <div class="skip" id="skip" aria-hidden="true"><div><strong>Wednesday, 8:40 am</strong><span>The next morning</span></div></div>
  </main>

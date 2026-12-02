@@ -211,28 +211,22 @@ function tap(i,e){
  }
  if(i===front)openPanel();else walkTo(i,openPanel);
 }
-function statusOf(c){return c.gap&&st.lab==="arrived"?S.ask.status:c.status;}
 function renderLine(){
  cast.forEach((c,i)=>{
   const el=people[i],flag=el.lastChild;
   const mark=c.id==="claire"?(st.done?"ok":null):c.gap?(st.lab==="arrived"?"ok":st.asked||st.opened.has(c.id)?"warn":null):st.opened.has(c.id)?"ok":null;
   if(flag.dataset.mark!==String(mark)){flag.dataset.mark=String(mark);flag.replaceChildren(...(mark?[icon(mark)]:[]));flag.classList.toggle("on",!!mark);}
+  el.disabled=!st.touched;
   el.setAttribute("aria-label",c.name+", "+c.where+(i===front?". Open what they hold.":". Bring to the front."));
  });
 }
 function renderWho(){
  const c=cast[front],who=$("who"),isClaire=c.id==="claire";
- const holds=isClaire?(st.done?["Has her answer",pill("ok","Answered")]:st.asked?["Has one offer that fits, and one gap"]:["Has a promise to make"])
-  :[c.holds,pill(statusOf(c)[0],statusOf(c)[1])];
- const label=isClaire?(st.done?"See her answer":st.asked?"See MoedimAI’s answer":"Open Claire’s question"):"See the record";
- who.classList.remove("swap");void who.offsetWidth;who.classList.add("swap");
+ const label=stepIndex>=0&&steps[stepIndex].front===front?"Continue walkthrough":isClaire?"Start walkthrough":"See the record";
  who.replaceChildren(
-  h("p",{class:"count"},
-   h("button",{type:"button",class:"back",id:"prev","aria-label":"Previous person",disabled:front===0?"":null,onclick:()=>walkTo(front-1,openPanel)},icon("arrow")),
-   h("span",null,String(front+1).padStart(2,"0")+" / "+String(cast.length).padStart(2,"0")),
-   h("button",{type:"button",id:"next","aria-label":"Next person",disabled:front===cast.length-1?"":null,onclick:()=>walkTo(front+1,openPanel)},icon("arrow"))),
-  h("h2",null,c.name),h("p",{class:"where"},c.where),h("p",{class:"holds"},holds),
-  h("button",{type:"button",class:"btn dark"+(st.touched?"":" invite"),id:"open",onclick:openPanel},label));
+  h("p",{class:"identity"},h("strong",null,c.name),h("span",null,c.where)),
+  !st.touched?h("p",{class:"start-guide"},"Follow Claire from the first question through the delivery record."):null,
+  h("button",{type:"button",class:"btn dark",id:"open",onclick:()=>{if(stepIndex>=0&&steps[stepIndex].front===front)restoreStep(stepIndex);else openPanel();}},label));
  $("title").textContent=st.done?S.done.title:S.title;
  $("day").textContent=st.day?"Wednesday morning":"Tuesday morning";
  $("need").textContent=S.need(st.day);
@@ -248,6 +242,7 @@ function showStep(view,wide=false){
  steps.splice(stepIndex+1);
  steps.push({view,wide,front,state:copyStepState(st)});
  stepIndex=steps.length-1;
+ renderWho();
  renderStep(view,wide);
 }
 
@@ -277,11 +272,21 @@ function renderStep(view,wide){
  panel.querySelector(".body").prepend(identity);
  const nextAction=view===deliveryView?null:panel.querySelector("button.ask, .cta button.primary, .row button.primary");
  const stepNav=h("nav",{class:"step-nav","aria-label":"Walkthrough steps"},
-  h("button",{type:"button",class:"btn",disabled:stepIndex===0?"":null,onclick:()=>restoreStep(stepIndex-1)},"← Back"),
-  h("button",{type:"button",class:"btn",disabled:stepIndex===steps.length-1&&!nextAction?"":null,
-   onclick:()=>{if(stepIndex<steps.length-1)restoreStep(stepIndex+1);else nextAction?.click();}},"Next →"));
- stepNav.append(h("a",{class:"step-home",href:$("return-to-examples").href,"aria-label":"Back to examples"},"Examples"),panel.querySelector(".close"));
+  h("button",{type:"button",class:"btn",disabled:stepIndex===0,onclick:()=>restoreStep(stepIndex-1)},"← Back"),
+  h("a",{class:"step-home",href:"/","aria-label":"MoedimAI home"},"Home"),
+  panel.querySelector(".close"));
  panel.prepend(stepNav);
+ if(nextAction){
+  const previousGroup=nextAction.parentElement;
+  nextAction.classList.add("guided-action");
+  nextAction.addEventListener("click",event=>{
+   if(stepIndex===steps.length-1)return;
+   event.stopImmediatePropagation();
+   restoreStep(stepIndex+1);
+  },{capture:true});
+  panel.append(h("div",{class:"guided-footer"},nextAction));
+  if(!previousGroup.childElementCount)previousGroup.remove();
+ }
  const title=panel.querySelector("h2");
  if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
 }
@@ -357,6 +362,7 @@ function labView(c){
   };
   show(null);
   return [h("p",{class:"eyebrow"},"Her call"),h("h2",null,"What should Claire do?"),h("p",{class:"lead"},S.decideLead),
+   h("p",{class:"choice-guide"},"Select an option to see how it affects the order. To continue, choose the option that requests the missing record."),
    h("div",{class:"choices"},S.choices.map(ch=>{
     const b=h("button",{type:"button",class:"choice"+(st.tried.has(ch.id)?" tried":""),
      onmouseenter:()=>show(ch),onfocus:()=>show(ch),onmouseleave:()=>show(kept),onblur:()=>show(kept),
