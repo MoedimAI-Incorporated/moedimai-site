@@ -39,8 +39,6 @@ footer{margin-top:12px;font-size:.88rem;color:var(--muted)}
 .person[data-slot="2"]{--x:76.5%;--s:.43;--o:.96;--b:.6px;--z:8}
 .person[data-slot="3"]{--x:85%;--s:.36;--o:.88;--b:1.1px;--z:7}
 .person[data-slot="4"]{--x:92%;--s:.3;--o:.74;--b:1.6px;--z:6}
-.person:not([data-slot="0"]):hover{--o:1;--b:0px}
-.person[data-slot="0"]:hover{--s:1.015}
 .stage[data-panel=open] .person[data-slot="0"]{--x:43.5%}
 .person.gone{--x:12%;--s:1.12;--o:0;--b:0px}
 .person.arriving{--x:99%;--s:.26;--o:0;--b:3px}
@@ -216,3 +214,30 @@ body{background:radial-gradient(46% 42% at 90% 10%,#c8dafc,transparent 62%),radi
 .step-nav .btn{min-height:44px}
 .step-nav button:disabled,.count button:disabled{opacity:.5;cursor:default}
 @media(max-width:540px){.top{flex-wrap:wrap}.top .chip{order:1}.intro{top:82px}.home-link{font-size:.84rem}}
+
+.page{width:min(1160px,calc(100% - 40px));padding-top:22px}
+.scenario-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.scenario-bar .sectors{position:static;transform:none;background:#ffffffbb}
+.stage{height:570px;border-color:#fff;border-radius:22px;box-shadow:0 18px 50px #0b19301f;background:radial-gradient(38% 56% at 34% 26%,#ffdea5a8,transparent 70%),radial-gradient(34% 57% at 60% 84%,#added063,transparent 70%),radial-gradient(40% 60% at 82% 16%,#a5c4ffa1,transparent 70%),#f5f8f6}
+.intro{left:26px;top:26px;width:min(300px,calc(100% - 52px));gap:12px}
+.intro .chip{align-self:flex-start}
+.intro h1{font-size:clamp(1.6rem,3vw,2.35rem);max-width:16ch}
+.intro .blurb{font-size:1.05rem;font-weight:650;color:var(--ink)}
+.intro .who{position:static;width:100%;margin-top:4px}
+.identity{display:grid;gap:2px;font-size:.9rem;color:var(--muted)}
+.identity strong{font-size:1rem;color:var(--ink)}
+.intro .who .btn{border-radius:8px;background:var(--teal);border-color:var(--teal)}
+@media(max-width:760px){
+ .page{width:calc(100% - 28px);padding-top:14px}
+ .stage{height:560px;--floor:29px}
+ .intro{left:18px;top:18px;width:calc(100% - 36px);gap:7px}
+ .intro h1{max-width:24ch}
+ .intro .blurb{font-size:1rem}
+ .intro .who .btn{margin-top:7px}
+}
+
+.guided-footer{position:sticky;bottom:0;z-index:2;padding:10px 16px 14px;border-top:1px solid var(--line);background:#fff}
+.guided-footer .guided-action{width:100%;min-height:46px;margin:0}
+.guided-footer .ask{justify-content:space-between}
+.choice-guide{font-size:.92rem;font-weight:650;color:var(--ink);margin:0 0 10px}
+.start-guide{color:var(--muted);font-size:.88rem;margin-top:6px}

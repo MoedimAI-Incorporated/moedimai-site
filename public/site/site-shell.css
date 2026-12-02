@@ -1,0 +1,24 @@
+/* Liquid glass needs something behind it: a soft colour field with fine detail for the glass to bend and frost. */
+.sky{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(circle,rgba(18,99,82,.10) 1.1px,transparent 1.7px) 0 0/22px 22px,
+ radial-gradient(42% 39% at 10% 6%,#d8eee5 0%,transparent 62%),
+ radial-gradient(46% 42% at 90% 10%,#c8dafc 0%,transparent 62%),
+ radial-gradient(50% 46% at 78% 88%,#ffe1b4 0%,transparent 64%),
+ radial-gradient(54% 50% at 14% 94%,#b8e2f1 0%,transparent 62%),
+ #f7f8f4}
+
+.site-header{position:sticky;top:10px;z-index:60;padding-top:10px}
+.site-bar{width:min(1160px,calc(100% - 40px));margin-inline:auto;display:flex;justify-content:space-between;align-items:center;min-height:62px;gap:16px;padding:8px 24px;border:1px solid #ffffff33;border-radius:999px;background:rgba(11,25,48,.85);color:#fff;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff30,0 12px 30px #0b193025}
+.site-logo{display:inline-flex;align-items:center;min-height:44px}
+.site-logo img{display:block;width:132px;height:auto}
+.site-nav{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(10px,2.1vw,26px)}
+.site-nav a{display:inline-flex;align-items:center;min-height:40px;color:#fff;font-size:.94rem;font-weight:650;text-decoration:none}
+.site-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.site-nav .site-nav-cta{padding:6px 14px;border-radius:8px;background:#126352}
+.site-header a:focus-visible{outline:2px solid #9ce0d2;outline-offset:4px}
+@media(max-width:740px){
+ .site-header{position:static}
+ .site-bar{width:calc(100% - 28px);flex-wrap:wrap;gap:4px 16px;padding:6px 16px 10px;border-radius:20px}
+ .site-nav{gap:4px 15px}
+ .site-nav a{font-size:.875rem;min-height:36px}
+}
