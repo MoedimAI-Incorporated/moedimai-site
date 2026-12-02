@@ -207,3 +207,7 @@ dialog::backdrop{background:#10243155}
 .site-footer nav{gap:16px}
 .site-footer a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:680px){.contact-card,.contact-fields{grid-template-columns:1fr}}
+.legacy-anchor{display:block;scroll-margin-top:96px}
+.contact-card fieldset{display:grid;gap:12px;border:0;padding:0;margin:0;min-width:0}
+.contact-privacy{font-size:.84rem}
+.contact-card .contact-privacy a{display:inline;margin:0}

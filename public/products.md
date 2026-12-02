@@ -18,5 +18,5 @@ Founded by Vivian Nwakah, MoedimAI draws on experience across pharmaceutical sup
 
 Enquiries: vivian@moedim.ai
 Website: https://www.moedim.ai/
-Product waitlist: https://www.moedim.ai/#products
-Investors: https://www.moedim.ai/#investors
+Sourcing walkthrough: https://www.moedim.ai/#see-an-example
+Investment enquiries: https://www.moedim.ai/#contact

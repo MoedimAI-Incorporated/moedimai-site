@@ -1,9 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 const links = [
-  ["Platform", "/#platform"],
-  ["Products & solutions", "/#products"],
-  ["About", "/#about"],
-  ["Investors", "/#investors"],
+  ["What is MoedimAI?", "/#what-is-moedimai"],
+  ["See an example", "/#see-an-example"],
+  ["Founder", "/#founder"],
 ];
 export function SiteHeader() {
   return (

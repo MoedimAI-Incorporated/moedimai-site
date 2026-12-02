@@ -10,9 +10,9 @@ export function SiteFooter() {
           vivian@moedim.ai
         </a>
         <nav aria-label="Footer" className="mt-6 flex flex-wrap gap-5 text-sm">
-          <a href="/#platform">Platform</a>
-          <a href="/#products">Products & solutions</a>
-          <a href="/#investors">Investors</a>
+          <a href="/#what-is-moedimai">What is MoedimAI?</a>
+          <a href="/#see-an-example">See an example</a>
+          <a href="/#founder">Founder</a>
           <a href="/contact">App support</a>
           <a href="/privacy">Privacy</a>
           <a href="/security">Security</a>
