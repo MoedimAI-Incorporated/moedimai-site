@@ -131,6 +131,7 @@ const $=id=>document.getElementById(id);
 const stage=$("stage"),line=$("line"),panel=$("panel");
 const inlineGuide=location.pathname==="/walkthrough/embed"&&window.parent!==window;
 if(inlineGuide)document.body.classList.add("inline-guide");
+function closeInlineGuide(){parent.postMessage("moedim-guide-close",location.origin);}
 function h(tag,attrs,...kids){
  const el=document.createElement(tag);
  for(const [k,v] of Object.entries(attrs||{})){
@@ -257,11 +258,13 @@ function renderStep(view,wide){
  const identity=h("div",{class:"panel-person"},
   h("img",{src:IMG[person.cut],alt:""}),h("div",null,h("strong",null,person.name),h("div",null,person.where)));
  panel.querySelector(".body").prepend(identity);
+ const dismiss=panel.querySelector(".close");
+ if(inlineGuide)dismiss.remove();
  const nextAction=view===deliveryView?null:panel.querySelector("button.ask, .cta button.primary, .row button.primary");
  const stepNav=h("nav",{class:"step-nav","aria-label":"Walkthrough steps"},
   h("button",{type:"button",class:"btn",disabled:stepIndex===0,onclick:()=>restoreStep(stepIndex-1)},"← Back"),
-  inlineGuide?h("button",{type:"button",class:"link step-home",onclick:()=>parent.postMessage("moedim-guide-close",location.origin)},"Close example"):h("a",{class:"step-home",href:"/","aria-label":"MoedimAI home"},"Home"),
-  panel.querySelector(".close"));
+  inlineGuide?h("button",{type:"button",class:"link step-home",onclick:closeInlineGuide},"Close example"):h("a",{class:"step-home",href:"/","aria-label":"MoedimAI home"},"Home"),
+  inlineGuide?null:dismiss);
  panel.prepend(stepNav);
  if(nextAction){
   const previousGroup=nextAction.parentElement;
@@ -407,7 +410,11 @@ $("restart").onclick=()=>start(sector);
 document.querySelectorAll("[data-sector]").forEach(b=>b.onclick=()=>start(b.dataset.sector));
 document.addEventListener("keydown",e=>{
  if(stage.dataset.panel!=="open")return;
- if(e.key==="Escape"){closePanel();const opener=$("open");opener?.focus();return;}
+ if(e.key==="Escape"){
+  if(inlineGuide)closeInlineGuide();
+  else{closePanel();$("open")?.focus();}
+  return;
+ }
  if(e.key!=="Tab"||!matchMedia("(max-width:760px)").matches)return;
  const controls=[...panel.querySelectorAll("button:not([disabled]),a[href]")].filter(el=>el.getClientRects().length);
  if(!controls.length)return;
