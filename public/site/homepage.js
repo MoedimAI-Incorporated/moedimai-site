@@ -9,17 +9,17 @@ const CAST={
   go:"/walkthrough?sector=ag",
   people:[
    {name:"Claire Bennett",where:"Sourcing manager, Chicago",cut:"cut-claire",k:1,
-    record:"Buyer’s specification",tone:"ok",state:"On file",detail:"8 tonnes of food-grade gum arabic powder, needed in 58 days."},
+    record:"Buyer’s specification",tone:"ok",state:"On file",detail:"8 tonnes of a dried agricultural ingredient, needed in 58 days."},
    {name:"Processor",where:"Processing facility, Kenya",cut:"cut-ag-collect",k:1,full:true,
-    record:"Processor’s lot record",tone:"ok",state:"Complete",detail:"One lot from the grower group: 320 bags of 25 kg, cleaned, milled and packed."},
-   {name:"Grower",where:"Acacia grove, Kenya",cut:"cut-ag-farm",k:1,full:true,
-    record:"Field record",tone:"ok",state:"Complete",detail:"Collected 5 weeks ago. Acacia grove and grower group on file."},
+    record:"Processor’s lot record",tone:"ok",state:"Complete",detail:"One lot from the grower group: 320 bags of 25 kg, cleaned, graded and packed."},
+   {name:"Grower",where:"Grower group, Kenya",cut:"cut-ag-farm",k:1,full:true,
+    record:"Field record",tone:"ok",state:"Complete",detail:"Harvested five weeks ago. Farm and grower records are on file."},
    {name:"Port agent",where:"Mombasa, Kenya",cut:"cut-ag-port",k:1,
     record:"Shipment status",tone:"ok",state:"Booked",detail:"Sails in 6 days. Estimated arrival in Chicago in 49 days."},
    {name:"Lab analyst",where:"Quality laboratory, Kenya",cut:"cut-ag-lab",k:1,full:true,
     record:"Lab evidence",tone:"warn",state:"Not signed yet",detail:"Sample received and logged. The signed certificate of analysis is not on file."}
   ],
-  answer:{head:"Not yet. One piece of evidence is missing.",
+  answer:{head:"Claire needs the signed quality record before she can commit.",
    supports:"The lot is traced to the grower group and is estimated to arrive nine days before the deadline.",
    missing:"The signed certificate of analysis for this lot.",
    acts:"The quality laboratory. Claire decides whether to send the request."}
@@ -38,7 +38,7 @@ const CAST={
    {name:"Quality analyst",where:"Manufacturer’s quality laboratory",cut:"cut-ph-lab",k:.9,dx:3,
     record:"Lab evidence",tone:"warn",state:"Release missing",detail:"Certificate of analysis on file. The authorized release is not on file."}
   ],
-  answer:{head:"Not yet. One piece of evidence is missing.",
+  answer:{head:"Claire needs the authorized batch release before she can move the order forward.",
    supports:"The batch is traced to its ingredient source and is estimated to arrive nine days before the deadline.",
    missing:"The manufacturer’s authorized release for this batch.",
    acts:"The manufacturer’s quality team. Claire decides whether to send the request."}

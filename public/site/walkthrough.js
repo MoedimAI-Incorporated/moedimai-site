@@ -10,35 +10,35 @@ const IMG={
 /* The whole story lives here. Every figure and name is a sample and can be changed in place. */
 const STORY={
  ag:{
-  other:"pharma",otherLabel:"Try it with pharmaceuticals",
-  title:"Can Claire promise this shipment?",
+  other:"pharma",otherLabel:"Pharmaceuticals example",
+  title:"Sourcing from a Kenyan grower group",
   asker:"Production planning",askerShort:"PP",
-  request:"We need 8 tonnes of food-grade gum arabic powder in Chicago in 58 days. It has to be traceable to the grower group, with a lot-specific certificate of analysis. Can you commit?",
-  need:d=>"8 tonnes of food-grade gum arabic powder, needed in "+(58-d)+" days",
+  request:"We need 8 tonnes of a dried agricultural ingredient in Chicago in 58 days. It has to be traceable to the grower group, with a lot-specific certificate of analysis. Can you commit?",
+  need:d=>"8 tonnes of a dried agricultural ingredient, needed in "+(58-d)+" days",
   due:58,scale:80,
-  thought0:"I have three offers on the table. I need to know which one I can stand behind.",
+  thought0:"I’ll check which supplier can deliver on time and has the records we need.",
   question:"Can we count on this supply for our next production run?",
   sources:[["Procurement system","Purchase specification, quantity and required arrival date"],["Supplier records","Supplier offers and grower-group origin records"],["Logistics and quality","Carrier schedule and sample log. The lot certificate is still missing."]],
-  answer:"One offer could meet the deadline. Quality evidence is still missing.",
+  answer:"The grower group can likely deliver on time, but its signed lab report is still missing.",
   offers:[
    {name:"Export trader",sub:"Stock on a later vessel",arrive:71,tone:"bad",verdict:"Too late",marks:[["bad","13 days too late"],["ok","Grower origin on file"],["ok","Certificate of analysis on file"]]},
    {name:"Spot-market broker",sub:"Stock already in the U.S.",arrive:10,tone:"bad",verdict:"Source unknown",marks:[["ok","In time"],["bad","Grower origin missing"],["ok","Certificate of analysis on file"]]},
-   {name:"Grower group, Kenya",sub:"One lot, scheduled to sail",arrive:49,tone:"warn",verdict:"One thing missing",pick:true,marks:[["ok","Estimated nine days before the deadline"],["ok","Grower origin on file"],["warn","Certificate of analysis missing"]]}
+   {name:"Grower group, Kenya",sub:"One lot, scheduled to sail",arrive:49,tone:"warn",verdict:"Awaiting lab report",pick:true,marks:[["ok","Estimated nine days before the deadline"],["ok","Grower origin on file"],["warn","Certificate of analysis missing"]]}
   ],
-  meet:"Meet the people behind that offer",
+  meet:"Review the supplier’s records",
   stops:[
    {id:"port",name:"Port agent",where:"Mombasa, Kenya",holds:"Holds the shipment record",cut:"cut-ag-port",k:1,
     place:"Mombasa, Kenya · Export terminal",img:"ag-port",record:"Shipment record",status:["ok","Booked"],
-    rows:[["Cargo","8 tonnes of food-grade gum arabic powder"],["Sails","In 6 days"],["Estimated arrival in Chicago","In 49 days"],["Carries","One lot from the grower group"]],
+    rows:[["Cargo","8 tonnes of a dried agricultural ingredient"],["Sails","In 6 days"],["Estimated arrival in Chicago","In 49 days"],["Carries","One lot from the grower group"]],
     thought:"The shipment is booked. Now I want to see the lot inside it.",next:"Open the processor record"},
    {id:"collect",name:"Processor",where:"Processing facility, Kenya",holds:"Holds the intake and processing record",cut:"cut-ag-collect",k:1.1,
-    place:"Kenya · Gum arabic processing facility",img:"ag-collect",record:"Intake and processing record",status:["ok","Complete"],
-    rows:[["Received","Raw acacia gum from the grower group"],["Processed","Cleaned, milled and packed as food-grade powder"],["Packed net weight","320 bags of 25 kg"],["Went into","This shipment"]],
+    place:"Kenya · Packing facility",img:"ag-collect",record:"Intake and processing record",status:["ok","Complete"],
+    rows:[["Received","Dried crop from the grower group"],["Processed","Cleaned, graded and packed for export"],["Packed net weight","320 bags of 25 kg"],["Went into","This shipment"]],
     thought:"So I know who handled it and what went in. Where was it grown?",next:"See who grew it"},
-   {id:"farm",name:"Grower",where:"Acacia grove, Kenya",holds:"Holds the collection record",cut:"cut-ag-farm",k:.98,dx:2,
-    place:"Kenya · Acacia grove",img:"ag-farm",record:"Grower collection record",status:["ok","Complete"],
-    rows:[["Grown by","A grower in the group"],["Source","Acacia grove and grower group on file"],["Collected","5 weeks ago"],["Delivered to","The processor"]],
-    thought:"The processor’s intake record takes me back to the growers who collected the gum.",next:"Open the quality record"},
+   {id:"farm",name:"Grower",where:"Grower group, Kenya",holds:"Holds the collection record",cut:"cut-ag-farm",k:.98,dx:2,
+    place:"Kenya · Farm",img:"ag-farm",record:"Harvest record",status:["ok","Complete"],
+    rows:[["Grown by","A grower in the group"],["Source","Farm and grower group on file"],["Collected","5 weeks ago"],["Delivered to","The processor"]],
+    thought:"The processor’s intake record takes me back to the grower who supplied the lot.",next:"Open the quality record"},
    {id:"lab",name:"Lab analyst",where:"Quality laboratory, Kenya",holds:"Holds the certificate of analysis",cut:"cut-ag-lab",k:.9,dx:3,gap:true,
     place:"Kenya · Quality laboratory",img:"ag-lab",record:"Certificate of analysis for this lot",status:["warn","Not signed yet"],
     rows:[["Sample","Received and logged"],["Result","Pending"],["Signed report","Not on file","missing"]],
@@ -51,20 +51,20 @@ const STORY={
    {id:"hold",title:"Leave it on hold",sub:"Ask nobody and wait.",tone:"warn",arrive:49,
     effect:"Nobody is asked for the report.",more:"The lot stays on hold, and the ship sails in 6 days without it. Planning still has no answer."},
    {id:"switch",title:"Switch to the export trader",sub:"Paperwork complete, later vessel.",tone:"bad",arrive:71,
-    effect:"The paperwork is complete, but the gum arabic is late.",more:"It arrives 13 days after production needs it."}
+    effect:"The export trader has the paperwork, but its shipment arrives too late.",more:"It arrives 13 days after production needs it."}
   ],
-  ask:{to:"Quality laboratory, Kenya",toShort:"QL",body:"Please send the signed certificate for this gum arabic lot. The ship sails in 6 days.",
+  ask:{to:"Quality laboratory, Kenya",toShort:"QL",body:"Please send the signed certificate for this lot. The ship sails in 6 days.",
    note:"The lot stays on hold. Nothing moves until the report is in.",
    record:"Certificate of analysis for this lot",status:["ok","Signed"],
    rows:[["Signed report","On file","good"],["Covers","This lot"],["Result","Meets the buyer’s requirement"],["Accepted by","Claire’s quality team"]],
    thought:"It covers the right lot, and my quality team has accepted it. Now I can answer."},
   done:{title:"Claire commits the order.",reply:"Yes. 8 tonnes, estimated nine days before the deadline. Grower origin and the accepted certificate are on file.",
    checks:["In time","Grower origin on file","Certificate of analysis on file"],
-   seen:"She saw the port, the processor, the acacia grove and the lab without leaving her desk."}
+   seen:"Claire can trace the shipment back to the grower and see which lab report cleared the lot."}
  },
  pharma:{
-  other:"ag",otherLabel:"Try it with agriculture",
-  title:"Can Claire let this order move?",
+  other:"ag",otherLabel:"Agriculture example",
+  title:"Checking a batch for U.S. distribution",
   asker:"U.S. distribution",askerShort:"US",
   request:"We need 40,000 packs of these tablets at the distribution centre in 21 days. The ingredient source has to be on record, and the batch needs its authorized release. Can the order move?",
   need:d=>"40,000 packs of tablets, needed in "+(21-d)+" days",
@@ -72,13 +72,13 @@ const STORY={
   thought0:"I have three offers on the table. I need to know which batch our quality team can accept.",
   question:"Can we count on this supply for our next production run?",
   sources:[["Procurement system","Purchase specification and distribution deadline"],["Manufacturer records","Batch dossier and active-ingredient supplier records"],["Cargo and quality","Cargo schedule and certificate of analysis. Authorized release is still missing."]],
-  answer:"One offer could meet the deadline. Quality evidence is still missing.",
+  answer:"One supplier can likely deliver on time, but its batch release is still missing.",
   offers:[
    {name:"Second-source manufacturer",sub:"Next production slot",arrive:31,tone:"bad",verdict:"Too late",marks:[["bad","10 days too late"],["ok","Ingredient traced to its source"],["ok","Authorized release on file"]]},
    {name:"Wholesale broker",sub:"Stock in a bonded warehouse",arrive:5,tone:"bad",verdict:"Source unknown",marks:[["ok","In time"],["bad","Cannot show the ingredient source"],["ok","Authorized release on file"]]},
-   {name:"Contract manufacturer",sub:"One batch, scheduled for air cargo",arrive:12,tone:"warn",verdict:"One thing missing",pick:true,marks:[["ok","Estimated nine days before the deadline"],["ok","Ingredient traced to its source"],["warn","Authorized release not on file yet"]]}
+   {name:"Contract manufacturer",sub:"One batch, scheduled for air cargo",arrive:12,tone:"warn",verdict:"Awaiting batch release",pick:true,marks:[["ok","Estimated nine days before the deadline"],["ok","Ingredient traced to its source"],["warn","Authorized release not on file yet"]]}
   ],
-  meet:"Meet the people behind that offer",
+  meet:"Review the supplier’s records",
   stops:[
    {id:"cargo",name:"Cargo handlers",where:"Air-cargo terminal",holds:"Hold the cargo record",cut:"cut-ph-cargo",k:.96,
     place:"Air-cargo terminal · Export handoff",img:"ph-cargo",record:"Cargo record",status:["ok","Booked"],
@@ -354,7 +354,7 @@ function doneView(){
 
 function deliveryView(){
  const agriculture=sector==="ag";
- return [h("p",{class:"eyebrow"},"After the award"),h("h2",null,"What actually arrived?"),
+ return [h("p",{class:"eyebrow"},"After the award"),h("h2",null,"Delivery record"),
   h("p",{class:"lead"},agriculture?"The receiving team matched the delivery to Claire’s approved lot and the accepted certificate.":"After the distributor completed its purchasing checks, receiving matched the delivery to the batch and the authorized release."),
   rows([["Quantity accepted",agriculture?"8 tonnes":"40,000 packs"],["Delivery timing","Received before the required date"],["Evidence on file",agriculture?"Goods receipt, lot record and accepted certificate of analysis":"Goods receipt, batch record and authorized release"]]),
   h("div",{class:"cta"},button(S.otherLabel,"primary wide",()=>start(S.other)))];
