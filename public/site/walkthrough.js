@@ -129,6 +129,8 @@ const SAID={ok:"Yes: ",bad:"No: ",warn:"Missing: "};
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=id=>document.getElementById(id);
 const stage=$("stage"),line=$("line"),panel=$("panel");
+const inlineGuide=location.pathname==="/walkthrough/embed"&&window.parent!==window;
+if(inlineGuide)document.body.classList.add("inline-guide");
 function h(tag,attrs,...kids){
  const el=document.createElement(tag);
  for(const [k,v] of Object.entries(attrs||{})){
@@ -181,7 +183,7 @@ function walkTo(to,then){
  if(busy)return;
  if(to===front){then?.();return;}
  const n=cast.length,from=front,ahead=(to-from+n)%n,forward=ahead<=n/2;
- busy=true;front=to;closePanel();stage.classList.add("walking");
+ busy=true;front=to;stage.classList.add("walking");
  people.forEach((el,i)=>{
   const was=(i-from+n)%n,now=(i-to+n)%n;
   const wraps=forward?now>was:now<was;
@@ -258,7 +260,7 @@ function renderStep(view,wide){
  const nextAction=view===deliveryView?null:panel.querySelector("button.ask, .cta button.primary, .row button.primary");
  const stepNav=h("nav",{class:"step-nav","aria-label":"Walkthrough steps"},
   h("button",{type:"button",class:"btn",disabled:stepIndex===0,onclick:()=>restoreStep(stepIndex-1)},"← Back"),
-  h("a",{class:"step-home",href:"/","aria-label":"MoedimAI home"},"Home"),
+  inlineGuide?h("button",{type:"button",class:"link step-home",onclick:()=>parent.postMessage("moedim-guide-close",location.origin)},"Close example"):h("a",{class:"step-home",href:"/","aria-label":"MoedimAI home"},"Home"),
   panel.querySelector(".close"));
  panel.prepend(stepNav);
  if(nextAction){
@@ -399,6 +401,7 @@ function start(which){
  $("title").textContent=S.title;
  $("opening-question").textContent=S.question;
  buildLine();renderLine();renderWho();
+ if(inlineGuide)openPanel();
 }
 $("restart").onclick=()=>start(sector);
 document.querySelectorAll("[data-sector]").forEach(b=>b.onclick=()=>start(b.dataset.sector));

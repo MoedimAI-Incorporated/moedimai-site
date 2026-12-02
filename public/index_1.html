@@ -71,7 +71,7 @@
    <span class="chip">Illustrative example</span>
    <span class="by">Claire asks</span>
    <p class="bubble glass dark" data-glass data-tint="rgba(24,46,54,.74)">Can we count on this supply for our next production run?</p>
-   <a class="walkthrough-entry" id="open-walkthrough" href="/walkthrough?sector=ag">Open the full walkthrough →</a>
+   <a class="walkthrough-entry" id="open-walkthrough" data-open-guide href="/walkthrough?sector=ag">Start guided example →</a>
   </div>
   <div class="floor">
    <div class="pick"><span class="by">Claire is sourcing</span>
@@ -95,9 +95,16 @@
     <div><dt>What is missing</dt><dd id="a-missing"></dd></div>
     <div><dt>Who needs to act</dt><dd id="a-acts"></dd></div>
    </dl>
-   <div class="go"><a class="btn" id="a-go" href="/walkthrough?sector=ag">See what Claire does →</a><button class="link" id="replay" type="button">Replay</button></div>
+   <div class="go"><a class="btn" id="a-go" data-open-guide href="/walkthrough?sector=ag">See what Claire does →</a><button class="link" id="replay" type="button">Replay</button></div>
   </div>
  </div>
+ <section id="guided-example" class="guided-example" aria-labelledby="guide-title" hidden>
+  <div class="guided-heading">
+   <h2 id="guide-title">Guided example</h2>
+   <button type="button" id="close-guide" class="btn">Close example</button>
+  </div>
+  <div id="guide-content"></div>
+ </section>
 </section>
 
 <span class="legacy-anchor" id="engine" aria-hidden="true"></span>
@@ -124,8 +131,8 @@
  <div class="wrap">
   <h2>Explore a sourcing example</h2>
   <div class="choices">
-   <a class="choice glass" href="/walkthrough?sector=ag"><strong>Agriculture →</strong>Follow a shipment from a Kenyan grower group to a U.S. buyer.</a>
-   <a class="choice glass" href="/walkthrough?sector=pharma"><strong>Pharmaceuticals →</strong>Check whether a tablet batch can move to a U.S. distributor.</a>
+   <a class="choice glass" data-open-guide href="/walkthrough?sector=ag"><strong>Agriculture →</strong>Follow a shipment from a Kenyan grower group to a U.S. buyer.</a>
+   <a class="choice glass" data-open-guide href="/walkthrough?sector=pharma"><strong>Pharmaceuticals →</strong>Check whether a tablet batch can move to a U.S. distributor.</a>
   </div>
  </div>
 </section>
