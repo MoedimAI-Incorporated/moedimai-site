@@ -1438,3 +1438,100 @@ p {
     gap: 25px;
   }
 }
+
+.trade-example {
+  background: var(--deep);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(42px, 6vw, 88px);
+}
+.trade-example h2 {
+  font-size: clamp(30px, 3.8vw, 57px);
+  line-height: 1.08;
+  margin-block: 14px 18px;
+}
+.trade-example h2 + p {
+  color: var(--muted);
+  max-width: 53ch;
+}
+.sourcing-demo {
+  margin-top: 28px;
+  background: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(16px, 3vw, 36px);
+}
+.sourcing-choice {
+  border: 0;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sourcing-choice legend {
+  margin-bottom: 12px;
+  font-weight: 650;
+}
+.sourcing-choice label,
+.sourcing-demo nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.sourcing-demo input { accent-color: var(--aqua); }
+.sourcing-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 2.8fr);
+  gap: 20px;
+}
+.sourcing-demo ol {
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.sourcing-demo nav button {
+  width: 100%;
+  color: var(--white);
+  background: transparent;
+  text-align: left;
+}
+.sourcing-demo nav button[aria-current] {
+  border-color: var(--aqua);
+  color: var(--aqua);
+}
+.sourcing-record {
+  padding: clamp(14px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--deep);
+}
+.sourcing-record h3 {
+  font-size: clamp(24px, 3vw, 36px);
+  margin-block: 10px;
+}
+.sourcing-reference {
+  margin-block: 12px;
+  color: var(--muted);
+}
+.sourcing-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.sourcing-decision {
+  margin: 10px 0 18px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--gold);
+  background: var(--navy);
+}
+.sourcing-decision[data-state="verified"] { border-color: var(--aqua); }
+@media (max-width: 760px) {
+  .sourcing-layout { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function Page() {
-  redirect("/#investors");
+  redirect("/#what-is-moedimai");
 }
