@@ -260,12 +260,13 @@ function renderStep(view,wide){
  panel.querySelector(".body").prepend(identity);
  const dismiss=panel.querySelector(".close");
  if(inlineGuide)dismiss.remove();
- const nextAction=view===deliveryView?null:panel.querySelector("button.ask, .cta button.primary, .row button.primary");
+ const nextAction=view===deliveryView?null:panel.querySelector("button.ask, .cta button.primary, .row button.primary, [data-continue]");
  const stepNav=h("nav",{class:"step-nav","aria-label":"Walkthrough steps"},
   h("button",{type:"button",class:"btn",disabled:stepIndex===0,onclick:()=>restoreStep(stepIndex-1)},"← Back"),
   inlineGuide?h("button",{type:"button",class:"link step-home",onclick:closeInlineGuide},"Close example"):h("a",{class:"step-home",href:"/","aria-label":"MoedimAI home"},"Home"),
   inlineGuide?null:dismiss);
- panel.prepend(stepNav);
+ const controls=h("div",{class:"guided-controls"},stepNav);
+ panel.prepend(controls);
  if(nextAction){
   const previousGroup=nextAction.parentElement;
   nextAction.classList.add("guided-action");
@@ -274,7 +275,7 @@ function renderStep(view,wide){
    event.stopImmediatePropagation();
    restoreStep(stepIndex+1);
   },{capture:true});
-  panel.append(h("div",{class:"guided-footer"},nextAction));
+  controls.append(h("div",{class:"guided-next"},nextAction));
   if(!previousGroup.childElementCount)previousGroup.remove();
  }
  const title=panel.querySelector("h2");
@@ -352,14 +353,14 @@ function labView(c){
   };
   show(null);
   return [h("p",{class:"eyebrow"},"Her call"),h("h2",null,"What should Claire do?"),h("p",{class:"lead"},S.decideLead),
-   h("p",{class:"choice-guide"},"Select an option to see how it affects the order. To continue, choose the option that requests the missing record."),
+   h("p",{class:"choice-guide"},"Request the missing record to continue, or try the other options below to see what would happen."),
    h("div",{class:"choices"},S.choices.map(ch=>{
-    const b=h("button",{type:"button",class:"choice"+(st.tried.has(ch.id)?" tried":""),
+    const b=h("button",{type:"button","data-continue":ch.id==="ask"?true:null,class:"choice"+(st.tried.has(ch.id)?" tried":""),
      onmouseenter:()=>show(ch),onfocus:()=>show(ch),onmouseleave:()=>show(kept),onblur:()=>show(kept),
      onclick(){
       if(ch.id==="ask"){st.lab="sent";showStep(()=>labView(c));return;}
       st.tried.add(ch.id);b.classList.add("tried");kept=ch;show(ch);
-     }},ch.suggested&&h("span",{class:"tag"},"Proposed follow-up"),h("strong",null,ch.title),h("span",{class:"sub"},ch.sub));
+     }},h("strong",null,ch.title),h("span",{class:"sub"},ch.sub));
     return b;
    })),
    h("div",null,tl,h("p",{class:"tl-key"},h("span",null,"Today"),h("span",null,"Line: the day it is needed"))),effect];
