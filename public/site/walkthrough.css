@@ -39,8 +39,6 @@ footer{margin-top:12px;font-size:.88rem;color:var(--muted)}
 .person[data-slot="2"]{--x:76.5%;--s:.43;--o:.96;--b:.6px;--z:8}
 .person[data-slot="3"]{--x:85%;--s:.36;--o:.88;--b:1.1px;--z:7}
 .person[data-slot="4"]{--x:92%;--s:.3;--o:.74;--b:1.6px;--z:6}
-.person:not([data-slot="0"]):hover{--o:1;--b:0px}
-.person[data-slot="0"]:hover{--s:1.015}
 .stage[data-panel=open] .person[data-slot="0"]{--x:43.5%}
 .person.gone{--x:12%;--s:1.12;--o:0;--b:0px}
 .person.arriving{--x:99%;--s:.26;--o:0;--b:3px}
@@ -229,8 +227,6 @@ body{background:radial-gradient(46% 42% at 90% 10%,#c8dafc,transparent 62%),radi
 .identity{display:grid;gap:2px;font-size:.9rem;color:var(--muted)}
 .identity strong{font-size:1rem;color:var(--ink)}
 .intro .who .btn{border-radius:8px;background:var(--teal);border-color:var(--teal)}
-.person:disabled{cursor:default}
-.person:disabled:hover{--s:1}
 @media(max-width:760px){
  .page{width:calc(100% - 28px);padding-top:14px}
  .stage{height:560px;--floor:29px}

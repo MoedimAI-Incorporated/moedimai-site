@@ -170,7 +170,7 @@ function type(el,text,speed,done){
 
 /* The line of people. Slot 0 is the person in front. */
 function buildLine(){
- people=cast.map((c,i)=>h("button",{type:"button",class:"person arriving","data-slot":i,style:"--k:"+c.k+(c.dx?";--dx:"+c.dx+"%":""),onclick:e=>tap(i,e)},
+ people=cast.map((c,i)=>h("div",{class:"person arriving","data-slot":i,style:"--k:"+c.k+(c.dx?";--dx:"+c.dx+"%":"")},
   h("img",{src:IMG[c.cut],alt:"",draggable:"false"}),h("span",{class:"flag"})));
  line.replaceChildren(...people);
  stage.classList.add("walking");
@@ -198,26 +198,11 @@ function walkTo(to,then){
  renderWho();
  later(()=>{stage.classList.remove("walking");busy=false;renderLine();then?.();},1020);
 }
-/* The cut-outs overlap, so a click goes to whoever's middle is nearest, not whoever's box is on top. */
-function tap(i,e){
- if(e&&e.detail){
-  let best=Infinity;
-  document.elementsFromPoint(e.clientX,e.clientY).forEach(el=>{
-   const at=people.indexOf(el.closest(".person"));
-   if(at<0)return;
-   const r=people[at].getBoundingClientRect(),off=Math.abs(e.clientX-(r.left+r.width/2))/(r.width/2);
-   if(off<best){best=off;i=at;}
-  });
- }
- if(i===front)openPanel();else walkTo(i,openPanel);
-}
 function renderLine(){
  cast.forEach((c,i)=>{
   const el=people[i],flag=el.lastChild;
   const mark=c.id==="claire"?(st.done?"ok":null):c.gap?(st.lab==="arrived"?"ok":st.asked||st.opened.has(c.id)?"warn":null):st.opened.has(c.id)?"ok":null;
   if(flag.dataset.mark!==String(mark)){flag.dataset.mark=String(mark);flag.replaceChildren(...(mark?[icon(mark)]:[]));flag.classList.toggle("on",!!mark);}
-  el.disabled=!st.touched;
-  el.setAttribute("aria-label",c.name+", "+c.where+(i===front?". Open what they hold.":". Bring to the front."));
  });
 }
 function renderWho(){
