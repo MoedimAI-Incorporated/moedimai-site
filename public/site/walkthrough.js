@@ -155,6 +155,7 @@ function timeline(tone,arrive){
 }
 
 let sector="ag",S,cast=[],people=[],front=0,busy=false,st,timers=[];
+let steps=[],stepIndex=-1;
 const later=(fn,ms)=>{const t=setTimeout(fn,calm?0:ms);timers.push(t);return t;};
 function type(el,text,speed,done){
  el.setAttribute("aria-label",text);
@@ -227,9 +228,9 @@ function renderWho(){
  who.classList.remove("swap");void who.offsetWidth;who.classList.add("swap");
  who.replaceChildren(
   h("p",{class:"count"},
-   h("button",{type:"button",class:"back",id:"prev","aria-label":"Previous person",onclick:()=>walkTo((front-1+cast.length)%cast.length,openPanel)},icon("arrow")),
+   h("button",{type:"button",class:"back",id:"prev","aria-label":"Previous person",disabled:front===0?"":null,onclick:()=>walkTo(front-1,openPanel)},icon("arrow")),
    h("span",null,String(front+1).padStart(2,"0")+" / "+String(cast.length).padStart(2,"0")),
-   h("button",{type:"button",id:"next","aria-label":"Next person",onclick:()=>walkTo((front+1)%cast.length,openPanel)},icon("arrow"))),
+   h("button",{type:"button",id:"next","aria-label":"Next person",disabled:front===cast.length-1?"":null,onclick:()=>walkTo(front+1,openPanel)},icon("arrow"))),
   h("h2",null,c.name),h("p",{class:"where"},c.where),h("p",{class:"holds"},holds),
   h("button",{type:"button",class:"btn dark"+(st.touched?"":" invite"),id:"open",onclick:openPanel},label));
  $("title").textContent=st.done?S.done.title:S.title;
@@ -239,7 +240,33 @@ function renderWho(){
 }
 
 /* The panel: what the person in front holds. */
-function setPanel(nodes,wide){
+function copyStepState(state){
+ return {...state,opened:new Set(state.opened),tried:new Set(state.tried)};
+}
+
+function showStep(view,wide=false){
+ steps.splice(stepIndex+1);
+ steps.push({view,wide,front,state:copyStepState(st)});
+ stepIndex=steps.length-1;
+ renderStep(view,wide);
+}
+
+function restoreStep(index){
+ if(index<0||index>=steps.length)return;
+ timers.forEach(clearTimeout);timers=[];busy=false;
+ const step=steps[index];
+ stepIndex=index;front=step.front;st=copyStepState(step.state);
+ $("skip").classList.remove("on");
+ buildLine();
+ people.forEach((el,i)=>{el.dataset.slot=(i-front+people.length)%people.length;el.classList.remove("arriving");});
+ stage.classList.remove("walking");
+ renderLine();renderWho();
+ stage.dataset.panel="open";
+ renderStep(step.view,step.wide);
+}
+
+function renderStep(view,wide){
+ const nodes=view();
  panel.classList.toggle("wide",!!wide);
  panel.replaceChildren(h("button",{type:"button",class:"close","aria-label":"Close",onclick:()=>{closePanel();const o=$("open");o?.focus();}},"×"),h("div",{class:"body"},nodes));
  panel.scrollTop=0;
@@ -248,6 +275,13 @@ function setPanel(nodes,wide){
  const identity=h("div",{class:"panel-person"},
   h("img",{src:IMG[person.cut],alt:""}),h("div",null,h("strong",null,person.name),h("div",null,person.where)));
  panel.querySelector(".body").prepend(identity);
+ const nextAction=view===deliveryView?null:panel.querySelector("button.ask, .cta button.primary, .row button.primary");
+ const stepNav=h("nav",{class:"step-nav","aria-label":"Walkthrough steps"},
+  h("button",{type:"button",class:"btn",disabled:stepIndex===0?"":null,onclick:()=>restoreStep(stepIndex-1)},"← Back"),
+  h("button",{type:"button",class:"btn",disabled:stepIndex===steps.length-1&&!nextAction?"":null,
+   onclick:()=>{if(stepIndex<steps.length-1)restoreStep(stepIndex+1);else nextAction?.click();}},"Next →"));
+ stepNav.append(h("a",{class:"step-home",href:$("return-to-examples").href,"aria-label":"Back to examples"},"Examples"),panel.querySelector(".close"));
+ panel.prepend(stepNav);
  const title=panel.querySelector("h2");
  if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
 }
@@ -257,10 +291,10 @@ function openPanel(){
  st.touched=true;
  if(c.id!=="claire")st.opened.add(c.id);
  stage.dataset.panel="open";
- if(c.id!=="claire")setPanel(c.gap?labView(c):stopView(c,front),false);
- else if(st.done)setPanel(doneView(),false);
- else if(st.asked)setPanel(answerView(false),true);
- else setPanel(requestView(),false);
+ if(c.id!=="claire")showStep(()=>c.gap?labView(c):stopView(c,cast.indexOf(c)));
+ else if(st.done)showStep(doneView);
+ else if(st.asked)showStep(()=>answerView(false),true);
+ else showStep(requestView);
  renderLine();renderWho();
 }
 function closePanel(){stage.dataset.panel="closed";panel.removeAttribute("aria-modal");panel.removeAttribute("role");}
@@ -270,7 +304,7 @@ function requestView(){
  const text=h("span",{class:"ask-text"},"Ask MoedimAI");
  const ask=h("button",{type:"button",class:"ask","aria-label":"Ask MoedimAI: "+S.question,onclick(){
   ask.disabled=true;text.classList.add("typed");
-  type(text,S.question,15,()=>later(()=>{st.asked=true;renderLine();renderWho();if(cast[front]===CLAIRE&&stage.dataset.panel==="open")setPanel(answerView(true),true);},520));
+  type(text,S.question,15,()=>later(()=>{st.asked=true;renderLine();renderWho();if(cast[front]===CLAIRE&&stage.dataset.panel==="open")showStep(()=>answerView(true),true);},520));
  }},text,h("span",{class:"ask-go"},icon("arrow")));
  return [h("p",{class:"eyebrow"},"The request"),h("h2",null,"A request lands on Claire’s desk."),
   message(S.askerShort,S.asker,"8:47 am",h("p",null,S.request)),thought(S.thought0,".3s"),
@@ -299,14 +333,14 @@ function stopView(c,i){
 function labView(c){
  const a=S.ask;
  if(st.lab==="arrived")return [shot(c),h("div",{class:"record-head"},h("h2",null,a.record),pill(a.status[0],a.status[1],true)),rows(a.rows),thought(a.thought,".15s"),
-  h("div",{class:"cta"},button("Back to Claire","primary wide",()=>walkTo(0,()=>{stage.dataset.panel="open";setPanel(confirmationView(),false);})))];
+  h("div",{class:"cta"},button("Back to Claire","primary wide",()=>walkTo(0,()=>{stage.dataset.panel="open";showStep(confirmationView);})))];
  if(st.lab==="sent"){
   const sent=h("p",{class:"sent"},"Sending");
   later(()=>sent.replaceChildren(icon("ok"),"Sent Tuesday, 9:12 am"),850);
   return [shot(c),h("p",{class:"eyebrow"},"The request"),h("h2",null,"Claire sends the request."),
    message(a.toShort,"To: "+a.to,"9:12 am",h("p",null,a.body),sent),h("p",{class:"lead"},a.note),
    h("div",{class:"cta"},button("Go to Wednesday morning","primary wide",()=>{
-    const land=()=>{st.lab="arrived";st.day=1;renderLine();renderWho();if(cast[front]===c&&stage.dataset.panel==="open")setPanel(labView(c),false);};
+    const land=()=>{st.lab="arrived";st.day=1;renderLine();renderWho();if(cast[front]===c&&stage.dataset.panel==="open")showStep(()=>labView(c));};
     if(calm){land();return;}
     $("skip").classList.add("on");later(land,520);later(()=>$("skip").classList.remove("on"),1350);
    }))];
@@ -327,7 +361,7 @@ function labView(c){
     const b=h("button",{type:"button",class:"choice"+(st.tried.has(ch.id)?" tried":""),
      onmouseenter:()=>show(ch),onfocus:()=>show(ch),onmouseleave:()=>show(kept),onblur:()=>show(kept),
      onclick(){
-      if(ch.id==="ask"){st.lab="sent";setPanel(labView(c),false);return;}
+      if(ch.id==="ask"){st.lab="sent";showStep(()=>labView(c));return;}
       st.tried.add(ch.id);b.classList.add("tried");kept=ch;show(ch);
      }},ch.suggested&&h("span",{class:"tag"},"Proposed follow-up"),h("strong",null,ch.title),h("span",{class:"sub"},ch.sub));
     return b;
@@ -335,13 +369,13 @@ function labView(c){
    h("div",null,tl,h("p",{class:"tl-key"},h("span",null,"Today"),h("span",null,"Line: the day it is needed"))),effect];
  }
  return [shot(c),h("div",{class:"record-head"},h("h2",null,c.record),pill(c.status[0],c.status[1])),rows(c.rows),thought(c.thought,".15s"),
-  h("div",{class:"cta"},button("Decide what to do","primary wide",()=>{st.lab="decide";setPanel(labView(c),false);}))];
+  h("div",{class:"cta"},button("Decide what to do","primary wide",()=>{st.lab="decide";showStep(()=>labView(c));}))];
 }
 function confirmationView(){
  const action=sector==="ag"?"Confirm the sourcing decision":"Advance to purchasing checks";
  return [h("p",{class:"eyebrow"},"Claire decides"),h("h2",null,"The missing evidence is on file."),
   h("p",{class:"lead"},sector==="ag"?"Claire’s quality team accepted the certificate for this lot. She can now confirm her sourcing decision.":"The batch release covers this order. Claire can now advance it to the distributor’s next purchasing check."),
-  h("div",{class:"cta"},button(action,"primary wide",()=>{st.done=true;renderWho();setPanel(doneView(),false);}))];
+  h("div",{class:"cta"},button(action,"primary wide",()=>{st.done=true;renderWho();showStep(doneView);}))];
 }
 function doneView(){
  const d=S.done,reply=h("p"),checks=h("ul",{class:"checks"});
@@ -349,7 +383,7 @@ function doneView(){
  if(st.replied){reply.textContent=d.reply;d.checks.forEach(text=>checks.append(tick(text)));}
  else{st.replied=true;later(()=>type(reply,d.reply,14,()=>d.checks.forEach((text,i)=>later(()=>checks.append(tick(text,true)),150+i*260))),450);}
  return [h("p",{class:"eyebrow"},"Her answer"),h("h2",null,d.title),message(S.askerShort,"To: "+S.asker,"8:52 am",reply),checks,h("p",{class:"lead"},d.seen),
-  h("div",{class:"row"},button("See the delivery outcome","primary",()=>setPanel(deliveryView(),false)),button(S.otherLabel,"",()=>start(S.other)),h("button",{type:"button",class:"btn",onclick:()=>start(sector)},"Start again"))];
+  h("div",{class:"row"},button("See the delivery outcome","primary",()=>showStep(deliveryView)),button(S.otherLabel,"",()=>start(S.other)),h("button",{type:"button",class:"btn",onclick:()=>start(sector)},"Start again"))];
 }
 
 function deliveryView(){
@@ -360,8 +394,14 @@ function deliveryView(){
   h("div",{class:"cta"},button(S.otherLabel,"primary wide",()=>start(S.other)))];
 }
 function start(which){
+ steps=[];stepIndex=-1;
  timers.forEach(clearTimeout);timers=[];busy=false;
- sector=which;S=STORY[sector];cast=[CLAIRE,...S.stops];front=0;
+ sector=which;
+ const url=new URL(location.href);
+ url.searchParams.set("sector",sector);
+ history.replaceState(history.state,"",url);
+ $("return-to-examples").href=sector==="pharma"?"/?example=pharma#see-an-example":"/#see-an-example";
+ S=STORY[sector];cast=[CLAIRE,...S.stops];front=0;
  st={asked:false,opened:new Set(),tried:new Set(),lab:"open",done:false,replied:false,day:0,touched:false};
  $("skip").classList.remove("on");closePanel();
  document.querySelectorAll("[data-sector]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sector===sector)));
