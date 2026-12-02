@@ -280,7 +280,7 @@ function renderStep(view,wide){
   h("button",{type:"button",class:"btn",disabled:stepIndex===0?"":null,onclick:()=>restoreStep(stepIndex-1)},"← Back"),
   h("button",{type:"button",class:"btn",disabled:stepIndex===steps.length-1&&!nextAction?"":null,
    onclick:()=>{if(stepIndex<steps.length-1)restoreStep(stepIndex+1);else nextAction?.click();}},"Next →"));
- stepNav.append(panel.querySelector(".close"));
+ stepNav.append(h("a",{class:"step-home",href:$("return-to-examples").href,"aria-label":"Back to examples"},"Examples"),panel.querySelector(".close"));
  panel.prepend(stepNav);
  const title=panel.querySelector("h2");
  if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
