@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The people behind one order | MoedimAI</title>
+<link rel="stylesheet" href="/site/walkthrough.css">
+<meta name="description" content="Follow Claire’s sourcing decision and trace the evidence to its source.">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<div class="page">
+ <main class="stage" id="stage" data-panel="closed">
+  <header class="top">
+   <a class="wordmark" href="/#see-an-example" aria-label="MoedimAI homepage">Moedim<span>AI</span></a>
+   <span class="chip">Illustrative example</span>
+   <button type="button" class="link" id="restart" hidden>Start again</button>
+  </header>
+  <div class="intro">
+   <p class="eyebrow">Sourcing a shipment</p>
+   <h1 id="title"></h1>
+   <p class="blurb" id="opening-question">Follow Claire’s question from the offers on her desk to the people and records behind them.</p>
+   <p class="need"><strong id="day"></strong><span id="need"></span></p>
+  </div>
+  <div class="line" id="line"></div>
+  <div class="who" id="who" aria-live="polite"></div>
+  <div class="sectors" role="group" aria-label="What Claire is sourcing">
+   <button type="button" data-sector="ag">Agriculture</button>
+   <button type="button" data-sector="pharma">Pharmaceuticals</button>
+  </div>
+  <aside class="panel" id="panel" aria-label="What the person in front holds"></aside>
+  <div class="skip" id="skip" aria-hidden="true"><div><strong>Wednesday, 8:40 am</strong><span>The next morning</span></div></div>
+ </main>
+
+</div>
+<script src="/site/walkthrough.js" defer></script>
+</body>
+</html>

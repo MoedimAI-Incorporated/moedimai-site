@@ -62,6 +62,10 @@ const nextConfig = {
           source: "/",
           destination: "/index_1.html",
         },
+        {
+          source: "/walkthrough",
+          destination: "/walkthrough.html",
+        },
       ],
       afterFiles: [
         {
