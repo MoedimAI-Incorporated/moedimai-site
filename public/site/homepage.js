@@ -152,7 +152,7 @@ function tap(i,e){
 }
 function start(which,hold){
  timers.forEach(clearTimeout);timers=[];busy=false;want=null;
- sector=which;S=CAST[sector];front=0;seen=new Set();flying=new Set();answered=false;
+ sector=which;S=CAST[sector];$("open-walkthrough").href=S.go;front=0;seen=new Set();flying=new Set();answered=false;
  stage.querySelectorAll(".fly").forEach(el=>el.remove());
  document.querySelectorAll("[data-sector]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.sector===sector)));
  answer.hidden=true;
@@ -160,12 +160,20 @@ function start(which,hold){
  if(calm){S.people.forEach((_,i)=>fill(i));markRows();answered=true;showAnswer();return;}
  if(!hold)later(()=>deliver(0),1500);
 }
-document.querySelectorAll("[data-sector]").forEach(b=>b.onclick=()=>{started=true;start(b.dataset.sector);});
+document.querySelectorAll("[data-sector]").forEach(b=>b.onclick=()=>{
+ started=true;
+ const selected=b.dataset.sector;
+ const url=new URL(location.href);
+ if(selected==="pharma")url.searchParams.set("example","pharma");
+ else url.searchParams.delete("example");
+ history.replaceState(history.state,"",url);
+ start(selected);
+});
 $("replay").onclick=()=>start(sector);
 
 /* Stand still until the stage is on screen, then begin. */
 let started=false;
-start("ag",true);
+start(new URLSearchParams(location.search).get("example")==="pharma"?"pharma":"ag",true);
 if(!calm){
  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!started){started=true;io.disconnect();later(()=>deliver(0),900);}},{threshold:.4});
  io.observe(line.parentElement);

@@ -208,3 +208,10 @@ footer{margin-top:12px;font-size:.88rem;color:var(--muted)}
 .wordmark{text-decoration:none;color:var(--ink)}
 body{background:radial-gradient(46% 42% at 90% 10%,#c8dafc,transparent 62%),radial-gradient(50% 46% at 78% 88%,#ffe1b4,transparent 64%),#f7f8f4}
 .top{background:rgba(255,255,255,.7);backdrop-filter:blur(12px);border-radius:14px}
+
+.home-link{color:var(--ink);font-weight:650;text-underline-offset:4px;white-space:nowrap}
+.step-nav{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px 6px;background:#fff;border-bottom:1px solid var(--line)}
+.step-nav .close{position:static;margin-left:auto;flex:none}
+.step-nav .btn{min-height:44px}
+.step-nav button:disabled,.count button:disabled{opacity:.5;cursor:default}
+@media(max-width:540px){.top{flex-wrap:wrap}.top .chip{display:none}.home-link{font-size:.84rem}}
