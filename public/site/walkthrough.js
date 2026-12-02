@@ -213,7 +213,7 @@ function renderWho(){
  const label=stepIndex>=0&&steps[stepIndex].front===front?"Resume walkthrough":isClaire?"Start walkthrough":"See the record";
  who.replaceChildren(
   h("p",{class:"identity"},h("strong",null,c.name),h("span",null,c.where)),
-  !st.touched?h("p",{class:"start-guide"},"Follow Claire from the first question through the delivery record."):null,
+  ...(!st.touched?[h("p",{class:"start-guide"},"Follow Claire from the first question through the delivery record.")]:[]),
   h("button",{type:"button",class:"btn dark",id:"open",onclick:()=>{if(stepIndex>=0&&steps[stepIndex].front===front)restoreStep(stepIndex);else openPanel();}},label));
  $("title").textContent=st.done?S.done.title:S.title;
  $("day").textContent=st.day?"Wednesday morning":"Tuesday morning";
