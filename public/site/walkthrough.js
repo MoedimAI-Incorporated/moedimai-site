@@ -210,7 +210,7 @@ function renderLine(){
 }
 function renderWho(){
  const c=cast[front],who=$("who"),isClaire=c.id==="claire";
- const label=stepIndex>=0&&steps[stepIndex].front===front?"Continue walkthrough":isClaire?"Start walkthrough":"See the record";
+ const label=stepIndex>=0&&steps[stepIndex].front===front?"Resume walkthrough":isClaire?"Start walkthrough":"See the record";
  who.replaceChildren(
   h("p",{class:"identity"},h("strong",null,c.name),h("span",null,c.where)),
   !st.touched?h("p",{class:"start-guide"},"Follow Claire from the first question through the delivery record."):null,

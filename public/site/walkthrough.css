@@ -247,3 +247,6 @@ body{background:radial-gradient(46% 42% at 90% 10%,#c8dafc,transparent 62%),radi
 .inline-guide .page{width:100%;padding:0 6px 8px}
 .inline-guide .scenario-bar{margin:0 6px 8px}
 .inline-guide .stage{box-shadow:none}
+
+.stage[data-panel="open"] #open{visibility:hidden}
+.stage[data-panel="closed"] .panel{pointer-events:none}
