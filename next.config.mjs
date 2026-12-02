@@ -38,6 +38,14 @@ const nextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      {
+        source: "/walkthrough/embed",
+        headers: [
+          { key: "Content-Security-Policy", value: contentSecurityPolicy.replace("frame-ancestors 'none'", "frame-ancestors 'self'") },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
     ];
   },
   async redirects() {
@@ -64,6 +72,10 @@ const nextConfig = {
         },
         {
           source: "/walkthrough",
+          destination: "/walkthrough.html",
+        },
+        {
+          source: "/walkthrough/embed",
           destination: "/walkthrough.html",
         },
       ],

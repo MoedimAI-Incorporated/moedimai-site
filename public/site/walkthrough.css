@@ -241,3 +241,9 @@ body{background:radial-gradient(46% 42% at 90% 10%,#c8dafc,transparent 62%),radi
 .guided-footer .ask{justify-content:space-between}
 .choice-guide{font-size:.92rem;font-weight:650;color:var(--ink);margin:0 0 10px}
 .start-guide{color:var(--muted);font-size:.88rem;margin-top:6px}
+
+.inline-guide,.inline-guide .stage{background-color:transparent}
+.inline-guide .site-header,.inline-guide .sky{display:none}
+.inline-guide .page{width:100%;padding:0 6px 8px}
+.inline-guide .scenario-bar{margin:0 6px 8px}
+.inline-guide .stage{box-shadow:none}

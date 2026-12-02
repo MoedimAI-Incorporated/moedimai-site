@@ -178,3 +178,34 @@ if(!calm){
  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!started){started=true;io.disconnect();later(()=>deliver(0),900);}},{threshold:.4});
  io.observe(line.parentElement);
 }
+
+const guide = $("guided-example");
+const guideContent = $("guide-content");
+const closeGuide = $("close-guide");
+let guideTrigger, guideFrame;
+
+function dismissGuide(){
+ guide.hidden=true;
+ guideContent.replaceChildren();
+ guideFrame=null;
+ guideTrigger?.focus();
+}
+
+document.querySelectorAll("[data-open-guide]").forEach(link=>link.addEventListener("click",event=>{
+ if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const sector=new URL(link.href).searchParams.get("sector")==="pharma"?"pharma":"ag";
+ guideTrigger=link;
+ guideFrame=document.createElement("iframe");
+ guideFrame.title=sector==="pharma"?"Pharmaceuticals walkthrough":"Agriculture walkthrough";
+ guideFrame.src="/walkthrough/embed?sector="+sector;
+ guideContent.replaceChildren(guideFrame);
+ guide.hidden=false;
+ closeGuide.focus({preventScroll:true});
+ guide.scrollIntoView({block:"start"});
+}));
+closeGuide.addEventListener("click",dismissGuide);
+window.addEventListener("message",event=>{
+ if(event.origin!==location.origin||!guideFrame||event.source!==guideFrame.contentWindow)return;
+ if(event.data==="moedim-guide-close")dismissGuide();
+});
