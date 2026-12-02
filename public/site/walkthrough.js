@@ -248,6 +248,14 @@ function restoreStep(index){
  renderStep(step.view,step.wide);
 }
 
+const stageForward=$("stage-forward");
+
+function advanceExample(){
+ const action=panel.querySelector(".guided-action");
+ if(action&&!action.disabled&&!stageForward.disabled)action.click();
+}
+stageForward.addEventListener("click",advanceExample);
+
 let playingExample=false, playbackTimer;
 function stopPlayback(){
  playingExample=false;
@@ -259,7 +267,7 @@ function queuePlayback(){
  clearTimeout(playbackTimer);
  const action=panel.querySelector(".guided-action");
  if(playingExample&&action&&!action.disabled){
-  playbackTimer=setTimeout(()=>action.click(),4500);
+  playbackTimer=setTimeout(advanceExample,4500);
  }
 }
 function togglePlayback(event){
@@ -270,7 +278,7 @@ function togglePlayback(event){
 }
 panel.addEventListener("click",event=>{
  const control=event.target.closest("button,a");
- if(event.isTrusted&&control&&!control.classList.contains("play-example"))stopPlayback();
+ if(event.isTrusted&&control&&!control.matches(".play-example,.mobile-forward"))stopPlayback();
 },{capture:true});
 
 function renderStep(view,wide){
@@ -291,6 +299,10 @@ function renderStep(view,wide){
   inlineGuide?h("button",{type:"button",class:"link step-home",onclick:closeInlineGuide},"Close example"):h("a",{class:"step-home",href:"/","aria-label":"MoedimAI home"},"Home"),
   inlineGuide?null:dismiss);
  if(!nextAction)stopPlayback();
+ stageForward.hidden=!nextAction;
+ stageForward.disabled=false;
+ const mobileForward=nextAction?h("button",{type:"button",class:"btn mobile-forward",onclick:advanceExample},"Forward →"):null;
+ if(mobileForward)stepNav.append(mobileForward);
  const controls=h("div",{class:"guided-controls"},stepNav);
  if(nextAction)stepNav.append(h("button",{type:"button",class:"play-example",onclick:togglePlayback},playingExample?"Pause example":"Play the full example"));
  panel.prepend(controls);
@@ -298,6 +310,9 @@ function renderStep(view,wide){
   const previousGroup=nextAction.parentElement;
   nextAction.classList.add("guided-action");
   nextAction.addEventListener("click",event=>{
+   clearTimeout(playbackTimer);
+   stageForward.disabled=true;
+   mobileForward.disabled=true;
    if(stepIndex===steps.length-1)return;
    event.stopImmediatePropagation();
    restoreStep(stepIndex+1);
@@ -321,7 +336,7 @@ function openPanel(){
  else showStep(requestView);
  renderLine();renderWho();
 }
-function closePanel(){stopPlayback();stage.dataset.panel="closed";panel.removeAttribute("aria-modal");panel.removeAttribute("role");}
+function closePanel(){stopPlayback();stageForward.hidden=true;stage.dataset.panel="closed";panel.removeAttribute("aria-modal");panel.removeAttribute("role");}
 function setPanelMode(){if(matchMedia("(max-width:760px)").matches){panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");}}
 
 function requestView(){
